@@ -1,0 +1,33 @@
+name: Benchmark Workbench
+
+on:
+  workflow_dispatch:   # <-- manual trigger button
+
+jobs:
+  run-benchmarks:
+    name: Run BenchmarkDotNet Suite
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    - name: Restore
+      run: dotnet restore
+
+    - name: Build Benchmark Project
+      run: dotnet build Benchmark --configuration Release
+
+    - name: Run BenchmarkDotNet
+      run: dotnet run --project Benchmark --configuration Release
+
+    - name: Upload Benchmark Results
+      uses: actions/upload-artifact@v4
+      with:
+        name: benchmark-results
+        path: Benchmark/BenchmarkDotNet.Artifacts/

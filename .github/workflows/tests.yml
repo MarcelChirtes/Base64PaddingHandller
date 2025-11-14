@@ -1,0 +1,32 @@
+name: .NET Build & Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    - name: Restore
+      run: dotnet restore
+
+    - name: Build all projects
+      run: dotnet build --configuration Release --no-restore
+
+    - name: Run Tests
+      run: |
+        echo "🧪 Running Tests with Pretty Output..."
+        dotnet test Base64UtilityProject \
+          --configuration Release \
+          --no-build \
+          --logger "console;verbosity=detailed;tree=true" \
+          --logger "GitHubActions"

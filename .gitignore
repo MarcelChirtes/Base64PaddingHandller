@@ -1,0 +1,105 @@
+## Build results
+bin/
+obj/
+out/
+artifacts/
+
+## BenchmarkDotNet
+BenchmarkDotNet.Artifacts/
+*.bdn.json
+*.bdn.summary
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## VS Code
+.vscode/
+.history/
+*.code-workspace
+
+## Test Results
+TestResult*/
+TestResults/
+*.coverage
+*.coveragexml
+*.trx
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+*.nuspec
+# Package restore
+project.lock.json
+project.fragment.lock.json
+
+# DNX
+artifacts/
+
+## Logs
+*.log
+
+## OS files
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.idea/
+
+# Linux
+*~
+
+## Rider / JetBrains
+.idea/
+*.iws
+*.iml
+*.ipr
+.idea/
+
+## Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+## StyleCop
+StyleCopReport.xml
+
+## Build directories
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+
+## ASP.NET
+wwwroot/
+# If you want static assets checked in, remove the line above.
+
+## Azure files
+# Remove these if you're using Azure pipelines
+.azure-pipelines.yml
+
+## Dev Containers
+.devcontainer/
+
+## Other
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swn
+*.swm
+*.swo
+
+# Optional (if using secrets or environment config)
+# *.env
+# *.env.local
